@@ -1,0 +1,44 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../consts";
+
+// 项目卡片：先放占位，第 5 步之后替换成真实项目
+const projects = [
+  {
+    name: "这个网站",
+    summary: "从空目录开始，用 Astro + Tailwind 搭的个人站，部署在 Vercel。",
+    stack: ["Astro", "Tailwind CSS", "TypeScript"],
+    href: SITE.github,
+  },
+];
+---
+
+<Layout title="项目" description="我做过的项目">
+  <h1 class="text-3xl font-bold tracking-tight">项目</h1>
+
+  <p class="mt-4 text-slate-600">
+    能跑、能讲清做了什么，才算项目。这里会陆续补上。
+  </p>
+
+  <ul class="mt-10 space-y-4">
+    {
+      projects.map((project) => (
+        <li class="rounded-xl border border-slate-200 p-6 transition-colors hover:border-slate-300">
+          <a href={project.href} class="text-lg font-semibold text-slate-900 hover:underline">
+            {project.name}
+          </a>
+          <p class="mt-2 text-slate-600">{project.summary}</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {project.stack.map((tech) => (
+              <li class="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{tech}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-10 rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
+    还有两个项目待补充。标准很简单：能跑起来，能说清你做了什么、为什么这么做。
+  </p>
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../consts";
+
+// 学习时间线：有新进展就往下加一行
+const timeline = [
+  { when: "2026 Q3", what: "开始系统学前端，从 HTML / CSS 入手" },
+  { when: "2026 Q4", what: "用 Astro 搭了这个网站，第一次把东西部署到公网" },
+];
+
+const frontendSkills = ["HTML / CSS", "JavaScript", "Astro", "Tailwind CSS"];
+const backendSkills = ["后端语言（待补充）", "MySQL", "Linux"];
+---
+
+<Layout title={`关于 · ${SITE.name}`} description="关于我，以及我的学习时间线">
+  <h1 class="text-3xl font-bold tracking-tight">关于我</h1>
+
+  <div class="mt-6 space-y-4 text-slate-700">
+    <p>
+      我有一点后端基础，现在在补前端。这个网站就是我的练习场——学到的、踩过的、做出来的，都记在这里。
+    </p>
+    <p>
+      我不太相信"看完教程就会了"，所以更愿意先做出来再看它为什么能跑。
+      写下来的东西才算真正想清楚，这也是我做这个站的原因。
+    </p>
+  </div>
+
+  <h2 class="mt-12 text-xl font-semibold">技能</h2>
+
+  <div class="mt-4 space-y-4">
+    <div>
+      <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">前端</p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {frontendSkills.map((skill) => (
+          <li class="rounded-md bg-slate-100 px-2.5 py-1 text-sm text-slate-700">{skill}</li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase">后端</p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {backendSkills.map((skill) => (
+          <li class="rounded-md bg-slate-100 px-2.5 py-1 text-sm text-slate-700">{skill}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="mt-12 text-xl font-semibold">学习时间线</h2>
+
+  <ol class="mt-4 space-y-4 border-l border-slate-200 pl-6">
+    {
+      timeline.map((item) => (
+        <li class="relative">
+          <span class="absolute -left-[1.9rem] top-1.5 h-2 w-2 rounded-full bg-blue-600" />
+          <p class="text-sm font-medium text-slate-900">{item.when}</p>
+          <p class="mt-0.5 text-slate-600">{item.what}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 class="mt-12 text-xl font-semibold">联系</h2>
+
+  <ul class="mt-4 space-y-2 text-slate-700">
+    <li>
+      GitHub：
+      <a href={SITE.github} class="text-blue-600 hover:underline">{SITE.github}</a>
+    </li>
+    <li>
+      邮箱：
+      <a href={`mailto:${SITE.email}`} class="text-blue-600 hover:underline">{SITE.email}</a>
+    </li>
+  </ul>
+</Layout>

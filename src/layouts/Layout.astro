@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import { SITE } from "../consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+
+const navItems = [
+  { href: "/", label: "首页" },
+  { href: "/blog", label: "笔记" },
+  { href: "/projects", label: "项目" },
+  { href: "/about", label: "关于" },
+];
+
+// 当前路径，用来给导航加"选中"态
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-white text-slate-900 antialiased">
+    <div class="mx-auto flex min-h-screen max-w-3xl flex-col px-6">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 py-6">
+        <a href="/" class="text-sm font-semibold tracking-tight">{SITE.name}</a>
+        <nav class="flex gap-6 text-sm text-slate-600">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  "transition-colors hover:text-slate-900",
+                  { "font-medium text-slate-900": pathname === item.href },
+                ]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+
+      <main class="flex-1 py-12">
+        <slot />
+      </main>
+
+      <footer class="border-t border-slate-200 py-6 text-sm text-slate-500">
+        © 2026 {SITE.name}
+      </footer>
+    </div>
+  </body>
+</html>

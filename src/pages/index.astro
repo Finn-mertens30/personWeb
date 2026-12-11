@@ -1,16 +1,64 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../consts";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={`${SITE.name} · 首页`}>
+  <section>
+    <p class="text-sm font-medium text-blue-600">在学习前端</p>
+
+    <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+      你好，我是 {SITE.name}
+    </h1>
+
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+      我在记录从后端转前端的学习过程，把每一步踩过的坑和做完的项目都留在这里。
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/projects"
+        class="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+      >
+        看项目
+      </a>
+      <a
+        href="/blog"
+        class="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-slate-50"
+      >
+        看笔记
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-16 border-t border-slate-200 pt-10">
+    <h2 class="text-xs font-semibold tracking-widest text-slate-500 uppercase">
+      最近在写
+    </h2>
+
+    <!-- 第 5 步：这里换成 getCollection('blog') 取最近 3 篇 -->
+    <p class="mt-4 text-slate-600">
+      文章还在写。第一篇是「用 Astro 搭个人网站：从空目录到上线」。
+    </p>
+    <a href="/blog" class="mt-3 inline-block text-sm text-blue-600 hover:underline">
+      去笔记列表 →
+    </a>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-xs font-semibold tracking-widest text-slate-500 uppercase">
+      做过的项目
+    </h2>
+
+    <!-- 第 5 步之后：用项目卡片替换这段文字 -->
+    <p class="mt-4 text-slate-600">
+      项目资料还在整理。眼下可以先看这个网站本身——从空目录到上线，就是第一个项目。
+    </p>
+    <a
+      href={SITE.github}
+      class="mt-3 inline-block text-sm text-blue-600 hover:underline"
+    >
+      源码在 GitHub →
+    </a>
+  </section>
+</Layout>
