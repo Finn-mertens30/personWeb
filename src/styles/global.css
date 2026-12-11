@@ -1,1 +1,118 @@
 @import "tailwindcss";
+
+/* ── 文章正文排版 ──────────────────────────────────
+   只作用于包了 .article 的部分，不会污染其他页面。
+   以后想换成 @tailwindcss/typography 插件，删掉这段即可。 */
+.article {
+  color: #334155;
+  line-height: 1.8;
+}
+
+.article > * + * {
+  margin-top: 1.25rem;
+}
+
+.article h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.article h3 {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.article p {
+  margin-top: 1rem;
+}
+
+.article ul,
+.article ol {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+.article ul {
+  list-style: disc;
+}
+
+.article ol {
+  list-style: decimal;
+}
+
+.article li {
+  margin-top: 0.4rem;
+}
+
+.article li::marker {
+  color: #94a3b8;
+}
+
+.article a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.article strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.article blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1rem;
+  color: #64748b;
+}
+
+.article code {
+  border-radius: 0.25rem;
+  background: #f1f5f9;
+  padding: 0.15rem 0.35rem;
+  font-size: 0.875em;
+}
+
+.article pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #0f172a;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+.article pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.article hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.article img {
+  border-radius: 0.75rem;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.article th,
+.article td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}

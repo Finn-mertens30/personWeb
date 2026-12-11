@@ -1,16 +1,49 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+
+// 取出所有非草稿文章，按发布时间倒序
+const posts = (await getCollection("blog", ({ data }) => data.draft !== true)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
 ---
 
 <Layout title="笔记" description="学习笔记、项目复盘、技术文章">
   <h1 class="text-3xl font-bold tracking-tight">笔记</h1>
 
-  <p class="mt-6 text-slate-600">
-    第一篇正在写。这个页面之后会由 Markdown 自动生成——加一篇文章，列表就多一条。
+  <p class="mt-4 text-slate-600">
+    共 {posts.length} 篇。写的是我做过的事，不是打算做的事。
   </p>
 
-  <p class="mt-8 text-sm text-slate-500">
-    想先看看这个网站是怎么做的？
-    <a href="/about" class="text-blue-600 hover:underline">关于页</a>有学习时间线。
-  </p>
+  <ul class="mt-10 space-y-8">
+    {
+      posts.map((post) => (
+        <li>
+          <a
+            href={`/blog/${post.id}/`}
+            class="text-xl font-semibold text-slate-900 transition-colors hover:text-blue-600"
+          >
+            {post.data.title}
+          </a>
+          <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+            <span>{fmt(post.data.pubDate)}</span>
+            {post.data.tags.length > 0 && <span class="text-slate-300">·</span>}
+            <span>{post.data.tags.join(" / ")}</span>
+          </p>
+          <p class="mt-2 text-slate-600">{post.data.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    posts.length === 0 && (
+      <p class="mt-10 text-slate-500">
+        还没有文章。在 <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm">src/content/blog/</code> 里新建一个 .md 就会出现。
+      </p>
+    )
+  }
 </Layout>
